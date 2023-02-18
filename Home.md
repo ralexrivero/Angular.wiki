@@ -48,7 +48,6 @@ import { Component } from '@angular/core';
       <pm-products></pm-products>
     </div>
   `, // defines the component's HTML content
-  templateUrl: './app.component.html', // template
   styleUrls: ['./app.component.css'] // style
 })
 
@@ -57,4 +56,49 @@ export class AppComponent {
 }
 ```
 
+### App Component
 
+By convention the component class name is the same as the component name with the first letter capitalized. The component class name is used in the `@Component` decorator's `selector` property to identify the component in the template. The main component is named `AppComponent` and is located in the `app.component.ts` file.
+
+## Bootstrapping the Application
+
+*Directives* are custom **HTML** elements that **Angular** can use to extend the **HTML** syntax.
+
+## Templates, Directives, and Data Binding
+
+**Templates** are the views that are rendered in the browser. They are written in **HTML** and can contain **Angular** directives and **data binding** expressions.
+
+**Directives** are classes that add additional behavior to elements in the **HTML** template. They are used to extend the **HTML** syntax.
+
+**Data binding** is the mechanism for coordinating the behavior of the **HTML** template with the behavior of the component class.
+
+### Templates
+
+#### inline template
+
+Inline templates are defined using the `template` property of the `@Component` decorator. Using backticks allows the template to span multiple lines.
+
+#### external template
+
+External templates are defined using the `templateUrl` property of the `@Component` decorator. The template is loaded from the specified URL.
+
+```typescript
+import { Component } from '@angular/core';
+
+@Component ({
+  selector: 'pm-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.css']
+})
+
+export class AppComponent {
+  pageTitle: string = 'Acme Product Management';
+}
+```
+
+```html
+<div>
+  <h1>{{pageTitle}}</h1>
+  <pm-products></pm-products>
+</div>
+```

@@ -113,3 +113,86 @@ export class AppComponent {
   <pm-products></pm-products>
 </div>
 ```
+
+## Binding
+
+**Data binding** is the mechanism for coordinating the behavior of the **HTML** template with the behavior of the component class and often involves passing data.
+
+Can provide data from the class to the template or from the template to the class.
+
+### Interpolation
+
+**Interpolation** is the mechanism for displaying data in the **HTML** template. It is a form of **one-way data binding**.
+
+```html
+<h1>{{pageTitle}}</h1>
+```
+
+Interpolation supports expressions that can be evaluated in the context of the component class. The expression is wrapped in double curly braces: `{{expression}}`. Interpolation supports concatenation of strings and calculations.
+
+## Directives
+
+**Directives** are classes that add additional behavior to elements in the **HTML** template. They are used to extend the **HTML** syntax.
+
+### Angular Built-in Directives
+
+*ngIf* and *ngFor* are built-in **Angular** directives.
+
+#### ngIf
+
+The `ngIf` directive is used to conditionally display a portion of the template. The `ngIf` directive is a built-in **Angular** directive that removes or recreates a portion of the DOM tree based on the value of a **JavaScript** expression.
+
+```html
+<div *ngIf="products && products.length">
+  <h2>Products</h2>
+  <div *ngFor="let product of products">
+    <pm-product [product]="product"></pm-product>
+  </div>
+</div>
+<div *ngIf="!products || !products.length">
+  <h2>No products found</h2>
+</div>
+```
+
+#### ngFor
+
+The `ngFor` directive is used to display a list of items. The `ngFor` directive is a built-in **Angular** directive that renders a **JavaScript** iterable such as an array, a **JavaScript** object, or a **JavaScript** `Map` object.
+
+```html
+<div *ngFor="let product of products">
+  <pm-product [product]="product"></pm-product>
+</div>
+```
+
+#### ngSwitch
+
+The `ngSwitch` directive is used to conditionally display a portion of the template. The `ngSwitch` directive is a built-in **Angular** directive that removes or recreates a portion of the DOM tree based on the value of a **JavaScript** expression.
+
+```html
+<div [ngSwitch]="products?.length">
+  <div *ngSwitchCase="0">No products found</div>
+  <div *ngSwitchCase="1">One product found</div>
+  <div *ngSwitchDefault>{{products?.length}} products found</div>
+</div>
+```
+
+#### ngStyle
+
+The `ngStyle` directive is used to set the style of an element. The `ngStyle` directive is a built-in **Angular** directive that sets one or more CSS styles on an element and is used to set the style of an element.
+
+```html
+<div [ngStyle]="{'background-color': product?.productCode === 'GDN-0011' ? 'yellow' : 'white'}">
+  <pm-product [product]="product"></pm-product>
+</div>
+```
+
+#### ngClass
+
+The `ngClass` directive is used to set the class of an element. The `ngClass` directive is a built-in **Angular** directive that adds or removes one or more CSS classes on an element and is used to set the class of an element.
+
+```html
+<div [ngClass]="{'warning': product?.productCode === 'GDN-0011'}">
+  <pm-product [product]="product"></pm-product>
+</div>
+```
+

@@ -154,6 +154,13 @@ The `ngIf` directive is used to conditionally display a portion of the template.
 </div>
 ```
 
+> Add or remove an element and its children form de **DOM** based on the value of the expression.
+
+Expression is evaluated:
+
+- if the expression is *truthy*, the element is added to the **DOM**
+- if the expression is *falsy*, the element is removed from the **DOM**
+
 #### ngFor
 
 The `ngFor` directive is used to display a list of items. The `ngFor` directive is a built-in **Angular** directive that renders a **JavaScript** iterable such as an array, a **JavaScript** object, or a **JavaScript** `Map` object.

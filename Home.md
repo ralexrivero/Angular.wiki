@@ -164,6 +164,9 @@ The `ngFor` directive is used to display a list of items. The `ngFor` directive 
 </div>
 ```
 
+> The `for of` loop is a new feature in **TypeScript** that allows you to iterate over the items in an array or other iterable object.
+> The main difference between the `for of` loop and the `for in` loop is that the `for in` loop iterates over the properties of an object, while the `for of` loop iterates over the values of an iterable object.
+
 #### ngSwitch
 
 The `ngSwitch` directive is used to conditionally display a portion of the template. The `ngSwitch` directive is a built-in **Angular** directive that removes or recreates a portion of the DOM tree based on the value of a **JavaScript** expression.

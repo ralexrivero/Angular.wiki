@@ -238,6 +238,8 @@ Or using interpolation as part of the element property
 
 ### Handling Events
 
+### One-way Binding
+
 **Event binding** is a form of **one-way data binding**. It is used to pass data from the template to the component class.
 
 ```html
@@ -245,3 +247,17 @@ Or using interpolation as part of the element property
 ```
 
 Where (click) is the **HTML** *element event* and `toggleImage()` is the *Template statement*.
+
+### Two-way Binding
+
+**Two-way binding** is a form of **two-way data binding**. It is used to pass data between the component class and the template.
+
+```html
+<input [(ngModel)]='listFilter'>
+```
+
+Where [(ngModel)] is the **HTML** *element property* and `listFilter` is the *Template expression*.
+
+> Two-way binding is two way from the component to the html and from the html to the component
+>
+> *The banana in a box* syntax `[(ngModel)]` is a combination of property binding and event binding.

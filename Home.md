@@ -236,3 +236,12 @@ Or using interpolation as part of the element property
 
 > Property Binding is one way from the component to the html
 
+### Handling Events
+
+**Event binding** is a form of **one-way data binding**. It is used to pass data from the template to the component class.
+
+```html
+<button (click)='toggleImage()'>Toggle Image</button>
+```
+
+Where (click) is the **HTML** *element event* and `toggleImage()` is the *Template statement*.

@@ -261,3 +261,31 @@ Where [(ngModel)] is the **HTML** *element property* and `listFilter` is the *Te
 > Two-way binding is two way from the component to the html and from the html to the component
 >
 > *The banana in a box* syntax `[(ngModel)]` is a combination of property binding and event binding.
+
+## Displaying data with binding
+
+### Transforming Data with Pipes
+
+**Pipes** are used to transform data for display. **Angular** provides *built-in pipes* for common data transformations, such as transforming text to *uppercase* or *lowercase*, formatting a *date*, or transforming a number to a *currency* format.
+
+```html
+<div>{{product.productName | lowercase}}</div>
+<div>{{product.productCode | uppercase}}</div>
+<div>{{product.releaseDate | date}}</div>
+<div>{{product.price | currency}}</div>
+<div>{{product.description | lowercase}}</div>
+```
+
+> Note the use of the pipe character `|` to separate the template expression from the pipe name.
+
+### Using Pipes with Parameters
+
+**Pipes** can accept parameters to fine-tune their output. For example, the `date` pipe can accept a format parameter to specify the desired date format.
+
+```html
+<div>{{product.releaseDate | date:'shortDate'}}</div>
+```
+
+```html
+<div>{{ product.price | currency:'EUR':true:'3.2-2' }}</div>
+```

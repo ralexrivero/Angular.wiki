@@ -289,3 +289,38 @@ Where [(ngModel)] is the **HTML** *element property* and `listFilter` is the *Te
 ```html
 <div>{{ product.price | currency:'EUR':true:'3.2-2' }}</div>
 ```
+
+### Data Bindidng Checklist
+
+- [x] **Interpolation** is a form of **one-way data binding**. It is used to pass data from the component class to the template. `{{ expression }}`
+- [x] **Property binding** is a form of **one-way data binding**. It is used to pass data from the component class to the template. `[target]="expression"`
+- [x] **Event binding** is a form of **one-way data binding**. It is used to pass data from the template to the component class. `(target)="statement"`
+- [x] **Two-way binding** is a form of **two-way data binding**. It is used to pass data between the component class and the template. `[(target)]="expression"`
+
+### Data binding takaways
+
+- [x] When using ngModel with a two-way binding, you must import the `FormsModule` from `@angular/forms` and add it to the `imports` array of the `@NgModule` decorator.
+And use the banana in a box syntax `[(ngModel)]` to bind the `ngModel` directive to the `listFilter` property.
+
+```typescript
+import { FormsModule } from '@angular/forms';
+
+@NgModule({
+  imports: [
+    FormsModule
+  ]
+})
+```
+
+```html
+<input [(ngModel)]='listFilter'>
+```
+
+- [X] Pipilines can be used to display data in a more user friendly format
+
+```html
+<div>{{product.price | currency:'USD':true:'3.2-2' | lowercase }}</div>
+```
+
+Pipe parameters must be separated by a colon `:`
+

@@ -206,3 +206,33 @@ The `ngClass` directive is used to set the class of an element. The `ngClass` di
 </div>
 ```
 
+## Data Binding and Pipes
+
+**Data binding** is the mechanism for coordinating the behavior of the **HTML** template with the behavior of the component class and often involves passing data.
+
+For example can provide interactivity with the user.
+
+### Property Binding
+
+**Property binding** is a form of **one-way data binding**. It is used to pass data from the component class to the template.
+
+```html
+<img [src]='product.imageUrl'>
+```
+
+Where [src] is the **HTML** *element property* and `product.imageUrl` is the *Template expression*.
+
+Using interpolation
+
+```html
+<img src={{product.imageUrl}}>
+```
+
+Or using interpolation as part of the element property
+
+```html
+<img src='http://placeholder.com/{{product.imageUrl}}'>
+```
+
+> Property Binding is one way from the component to the html
+

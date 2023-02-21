@@ -324,3 +324,98 @@ import { FormsModule } from '@angular/forms';
 
 Pipe parameters must be separated by a colon `:`
 
+## Components II
+
+### Strong typing
+
+**Strong typing** is a feature of **TypeScript** that allows you to specify the type of data that a variable can hold. This is useful for catching errors at compile time rather than at runtime.
+
+```typescript
+let count: number;
+count = 5;
+```
+
+### Interfaces
+
+**Interfaces** are used to define the structure of an object. They are similar to classes, but they do not provide an implementation of the object. Instead, they only define the structure of the object.
+
+```typescript
+export interface IProduct {
+  productId: number;
+  productName: string;
+  productCode: string;
+  releaseDate: string;
+  price: number;
+  description: string;
+  starRating: number;
+  imageUrl: string;
+}
+```
+
+> An **interface** is a *specification* identifiying a related set of *properties* and *methods* that an object must support.
+
+There are two types of interfaces:
+
+- [x] **As a type** interfaces define the structure of an object.
+- [x] **As a feature set** interfaces define a set of features that a class can implement. Declaring the properties and methods for an specific feature.
+
+### Using Interfaces
+
+```typescript
+import { IProduct } from './product';
+
+  products: IProduct[] = [];
+```
+
+### Using Interfaces to Describe Functions
+
+```typescript
+export interface IProduct {
+  productId: number;
+  productName: string;
+  productCode: string;
+  releaseDate: string;
+  price: number;
+  description: string;
+  starRating: number;
+  imageUrl: string;
+  calculateDiscount(percent: number): number;
+}
+```
+
+```typescript
+export class Product implements IProduct {
+  calculateDiscount(percent: number): number {
+    return this.price - (this.price * percent / 100);
+  }
+}
+```
+
+## Encapsulating Component Styles
+
+Using `styleUrls` to link to an external style sheet.
+
+```typescript
+
+@Component({
+  selector: 'pm-product',
+  templateUrl: './product.component.html',
+  styleUrls: ['./product.component.css']
+})
+```
+
+> Styles defined here are **scoped** to this component and do not affect the rest of the application.
+
+Using `styles` to embed the style sheet in the component.
+
+```typescript
+@Component({
+  selector: 'pm-product',
+  templateUrl: './product.component.html',
+  styles: [`
+    .card {
+      margin-bottom: 20px;
+    }
+  `]
+})
+```

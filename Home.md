@@ -419,3 +419,72 @@ Using `styles` to embed the style sheet in the component.
   `]
 })
 ```
+
+## Component Lifecycle
+
+A component's lifecycle is the sequence of events that occur from the time Angular instantiates a component until it destroys the component.
+
+### Lifecycle Phases
+
+```mermaid
+flowchart LR
+A[Create] --> B[Render]
+B --> C[Create and render children]
+C --> D[Process changes]
+D --> E[Destroy]
+```
+
+### Lifecycle Hooks
+
+**Lifecycle hooks** are methods that Angular calls at key points in the lifecycle of a component. These methods give you the opportunity to perform additional processing at key moments in the lifecycle.
+
+> **Lyfecicle hooks** are *interfaces* that you can implement to write code when a component *lyfecycle* event occurs.
+
+#### Implementing Lifecycle Hooks
+
+```typescript
+import { OnInit } from '@angular/core';
+```
+
+#### OnInit
+
+The `OnInit` interface is called after the component is initialized. It is a good place to put initialization logic.
+
+```typescript
+export class ProductListComponent implements OnInit {
+  ngOnInit(): void {
+    console.log('In OnInit');
+  }
+}
+```
+
+#### OnChanges
+
+The `OnChanges` interface is called after a bound input property changes. It is a good place to put logic that reacts to changes in input properties.
+
+```typescript
+export class ProductListComponent implements OnChanges {
+  ngOnChanges(changes: SimpleChanges): void {
+    for (const propName in changes) {
+      if (propName === 'listFilter') {
+        const changedProp = changes[propName];
+        const from = JSON.stringify(changedProp.previousValue);
+        const to = JSON.stringify(changedProp.currentValue);
+        console.log(`OnChanges: ${propName} changed from ${from} to ${to}`);
+      }
+    }
+  }
+}
+```
+
+#### OnDestroy
+
+The `OnDestroy` interface is called before Angular destroys the component. It is a good place to put logic that cleans up the component.
+
+```typescript
+export class ProductListComponent implements OnDestroy {
+  ngOnDestroy(): void {
+    console.log('In OnDestroy');
+  }
+}
+```

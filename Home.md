@@ -516,3 +516,5 @@ export class ConvertToSpacesPipe implements PipeTransform {
 <div>{{ product.productName | convertToSpaces:'-' }}</div>
 ```
 
+> **Pipes** are *declarables* that you can use in a *template* to *transform* data.
+**Custom Pipes** allows to perform *unique data tranformations*.

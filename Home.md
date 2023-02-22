@@ -552,3 +552,59 @@ set amount(value: number) {
 **getter** is used to return the value of the variable and optionally perform some actions like convert the value to another currency or format the value.
 
 **setter** is used to set the value of the variable and optionally perform some actions like validate the value.
+
+### Filter
+
+**Filter** is used to filter an array based on a condition.
+
+```typescript
+filteredProducts: IProduct[];
+
+performFilter(filterBy: string): IProduct[] {
+  filterBy = filterBy.toLocaleLowerCase();
+  return this.products.filter((product: IProduct) =>
+    product.productName.toLocaleLowerCase().indexOf(filterBy) !== -1);
+}
+```
+
+> **Filter** is a *method* that you can use to *filter* an *array* based on a *condition*.
+
+### arrow function
+
+An arrow function is compact syntax for defining a function.
+
+```typescript
+this.products.filter((product: IProduct) =>
+  product.productName.toLocaleLowerCase().indexOf(filterBy) !== -1);
+```
+
+> **Arrow function** are ussually used to *define* a *function* in a *single line* and when the *function* is *passed* as a *parameter* to another *function*.
+
+#### Component Checklist
+
+- [x] The `interface` keyword is used to define an interface to be sure all variables are typed. After defining the interface, `export` it so it can be used in any other component. Finaly use the `interface` as a data type.
+- [x] Built-in **Angular** interfaces are used to define the component's properties.
+- [X] `@Component` decorator is used to define the component's metadata. For example to encapsulate the component's styles.
+- [x] Import the `Component` decorator from `@angular/core`.
+- [x] Add the `@Component` decorator to the component class.
+- [x] Lyfecicle hooks are used to perform additional processing at key moments in the lifecycle.
+- [x] Custom pipes are used to perform unique data tranformations. Use the `@Pipe` decorator to define the pipe's metadata. For example to define the pipe's name. Import the `Pipe` decorator from `@angular/core`. Add the `@Pipe` decorator to the pipe class.
+
+## Nested Componenets
+
+**Nested components** are components that are defined inside another component.
+
+```html
+<pm-products></pm-products>
+```
+
+```html
+<pm-product-list></pm-product-list>
+```
+
+```html
+<pm-product-detail></pm-product-detail>
+```
+
+> **Nested components** are *components* that are *defined* inside another *component*.
+

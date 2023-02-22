@@ -488,3 +488,31 @@ export class ProductListComponent implements OnDestroy {
   }
 }
 ```
+
+## Pipes
+
+**Pipes** are used to transform data in a template. They are similar to functions in that they take an input value and return an output value.
+
+```html
+<div>{{ product.price | currency:'USD':true:'3.2-2' | lowercase }}</div>
+```
+
+### Custom Pipes
+
+```typescript
+import { Pipe, PipeTransform } from '@angular/core';
+
+@Pipe({
+  name: 'convertToSpaces'
+})
+export class ConvertToSpacesPipe implements PipeTransform {
+  transform(value: string, character: string): string {
+    return value.replace(character, ' ');
+  }
+}
+```
+
+```html
+<div>{{ product.productName | convertToSpaces:'-' }}</div>
+```
+

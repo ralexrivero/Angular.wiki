@@ -518,3 +518,37 @@ export class ConvertToSpacesPipe implements PipeTransform {
 
 > **Pipes** are *declarables* that you can use in a *template* to *transform* data.
 **Custom Pipes** allows to perform *unique data tranformations*.
+
+### Getter and Setter
+
+**Getters** and **setters** are used to define accessors on an object. They are used to control access to an object's properties.
+
+```typescript
+get listFilter(): string {
+  return this._listFilter;
+}
+
+set listFilter(value: string) {
+  this._listFilter = value;
+  console.log('In setter:', value);
+  this.filteredProducts = this.performFilter(value);
+}
+```
+
+> **Getters** and **setters** are *accessors* that you can use to *control access* to an object's properties.
+
+```typescript
+private _amount: number = 0; // private variable only accessible by getters and setters. By convention is prefixed with _ to indicate that it is private.
+
+get amount(): number {
+  return this._amount;
+}
+
+set amount(value: number) {
+  this._amount = value;
+}
+```
+
+**getter** is used to return the value of the variable and optionally perform some actions like convert the value to another currency or format the value.
+
+**setter** is used to set the value of the variable and optionally perform some actions like validate the value.
